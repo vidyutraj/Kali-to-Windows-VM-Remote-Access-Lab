@@ -2,7 +2,7 @@
 
 This document is a detailed write-up of a hands-on lab where I set up **SSH access from a Kali Linux VM into a Windows Pro VM**, first using **password-based authentication**, and then hardening it using **public/private key authentication** for automatic, passwordless login.
 
-The goal of this lab was not just to "get it working", but to deeply understand:
+My goal of this lab was to understand:
 
 * How SSH authentication actually works
 * How Windows OpenSSH differs from Linux/macOS
@@ -26,7 +26,7 @@ The goal of this lab was not just to "get it working", but to deeply understand:
 **Network**
 
 * Both VMs on the same virtual network
-* Private RFC1918 IP addressing
+* Private RFC1918 IP addressing (using reserved IP address ranges for internal networks)
 
 ---
 
@@ -48,7 +48,7 @@ This gave me the correct IP address of the Windows VM.
 ping <windows-ip>
 ```
 
-**Lesson:** VM IPs can change between reboots. Always confirm before debugging authentication.
+**Lesson:** One thing I encountered with this lab was that VM IPs can change between reboots. Always confirm IP before debugging authentication.
 
 ---
 
@@ -164,7 +164,7 @@ Results:
 * SSHD worked
 * Credentials were valid
 
-Only after this baseline worked did I move on to keys.
+Only after this baseline worked did I move on to using a hardened keys method.
 
 ---
 
@@ -278,9 +278,9 @@ ssh USER@<windows-ip>
 
 Result:
 
-* ❌ No Windows password prompt
-* 🔐 Optional key passphrase prompt (if configured)
-* ✅ Immediate login
+* No Windows password prompt
+* Optional key passphrase prompt (I configured it as a fall-back option)
+* Immediate login
 
 ### Verification with Debug Output
 
@@ -301,7 +301,6 @@ Authentication succeeded (publickey).
 1. **Always validate password-based SSH first**
 2. **Windows OpenSSH behaves differently for admin users**
 3. **File extensions silently break SSH on Windows**
-4. **Encoding matters (ASCII vs UTF-16)**
 5. **ACLs are enforced strictly and fail silently**
 6. **SSH debug output is the single best troubleshooting tool**
 
@@ -319,11 +318,10 @@ Authentication succeeded (publickey).
 
 ---
 
-## Next Steps
+## Extensions of This Lab (Next Steps)
 
 * Disable password authentication in `sshd_config`
 * Add SSH logging + monitoring
-* Compare Windows SSH logs vs Linux auth logs
 * Build detection rules for failed SSH attempts
 
 ---
