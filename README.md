@@ -1,4 +1,4 @@
-# Kali → Windows VM SSH Authentication Lab (Password → Key-Based)
+# Kali to Windows VM: SSH Authentication Lab (Password and Key-Based)
 
 This document is a detailed write-up of a hands-on lab where I set up **SSH access from a Kali Linux VM into a Windows Pro VM**, first using **password-based authentication**, and then hardening it using **public/private key authentication** for automatic, passwordless login.
 
